@@ -19,9 +19,19 @@ function Gameboard() {
 
   const selectCell = (row, column, player) => {
     //check value of row/column
-    
-
+     if (row < 0 || row >= rows || column < 0 || column >= columns) return;
+    const cell = board[row][column];
+    if (cell.getValue() === 0) {
+      cell.fillCell(player);
+    }
   }
+
+  const printBoard = () => {
+    const boardWithCellValues = board.map((row) => row.map((cell) => cell.getValue()))
+    console.log(boardWithCellValues);
+  };
+
+  return { getBoard, selectCell, printBoard };
 }
 
 /*
