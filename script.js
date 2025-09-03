@@ -94,32 +94,57 @@ function gameController(
     );
     board.selectCell(row, column, getActivePlayer().token);
 
-    /*  This is where we would check for a winner and handle that logic,
-        such as a win message. */
+    //Check if win or draw
+    const result = isOver(board.getBoard(), getActivePlayer().token);
 
-    // Switch player turn
-    switchPlayerTurn();
-    printNewRound();
+    if (result == getActivePlayer().token) {
+      console.log(`Congrats ${getActivePlayer().name} has  Won!`)
+    }
+
+    else if (result == 0) {
+      console.log(`the game is a draw`)
+    }
+
+    else {
+      // Switch player turn
+      switchPlayerTurn();
+      printNewRound();
+    }
   };
 
   //Check if game is won or tied
-  const isOver = (board, player) => {
+  const isOver = (board2D, player) => {
+    const board = board2D.map(row => row.map(cell => cell.getValue()));
+
     const winCombos = [
-    [0,1,2], [3,4,5], [6,7,8], // rows
-    [0,3,6], [1,4,7], [2,5,8], // cols
-    [0,4,8], [2,4,6]           // diagonals
-  ];
+    // rows
+      [[0,0],[0,1],[0,2]],
+      [[1,0],[1,1],[1,2]],
+      [[2,0],[2,1],[2,2]],
+      // cols
+      [[0,0],[1,0],[2,0]],
+      [[0,1],[1,1],[2,1]],
+      [[0,2],[1,2],[2,2]],
+      // diagonals
+      [[0,0],[1,1],[2,2]],
+      [[0,2],[1,1],[2,0]]
+    ];
 
   // Check for win
   for (let combo of winCombos) {
-    const [a, b, c] = combo;
-    if (board[a] === player && board[b] === player && board[c] === player) {
+    const [[r1,c1],[r2,c2],[r3,c3]] = combo;
+    if (
+      board[r1][c1] === player &&
+      board[r2][c2] === player &&
+      board[r3][c3] === player
+    ) {
       return player; // winner
     }
   }
 
   // Check for tie
-  if (!board.includes(0)) {
+  const flat = board.flat();
+  if (!flat.includes(0)) {
     return 0; // tie
   }
 
