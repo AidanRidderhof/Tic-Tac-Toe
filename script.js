@@ -1,33 +1,26 @@
 function gameBoard() {
-    const rows = 3
-    const columns = 3
-    const board = [];
+  const board = [];
 
-  // Create a 2d array that will represent the state of the game board
-  // row 0 will represent the top row
-  // column 0 will represent the left-most column.
-  for (let i = 0; i < rows; i++) {
-    board[i] = [];
-    for (let j = 0; j < columns; j++) {
-      board[i].push(Cell());
-    }
+  // 1d array
+  for (let i = 0; i < 9; i++) {
+    board[i] = Cell();
   }
 
   // This will be the method of getting the entire board that our
   // UI will eventually need to render it.
   const getBoard = () => board;
 
-  const selectCell = (row, column, player) => {
+  const selectCell = (index, player) => {
     //check value of row/column
-     if (row < 0 || row >= rows || column < 0 || column >= columns) return;
-    const cell = board[row][column];
-    if (cell.getValue() === 0) {
-      cell.fillCell(player);
+     if (index < 0 || index > 8) return;
+    const selectedCell = board[index];
+    if (selectedCell.getValue() === 0) {
+    selectedCell.fillCell(player);
     }
   }
 
   const printBoard = () => {
-    const boardWithCellValues = board.map((row) => row.map((cell) => cell.getValue()))
+    const boardWithCellValues = board.map(cell => cell.getValue())
     console.log(boardWithCellValues);
   };
 
@@ -87,12 +80,12 @@ function gameController(
     console.log(`${getActivePlayer().name}'s turn.`);
   };
 
-  const playRound = (row, column) => {
+  const playRound = (index) => {
     // Select Cell
     console.log(
-      `${getActivePlayer().name} selected cell ${row} ${column}...`
+      `${getActivePlayer().name} selected cell ${index}...`
     );
-    board.selectCell(row, column, getActivePlayer().token);
+    board.selectCell(index, getActivePlayer().token);
 
     //Check if win or draw
     const result = isOver(board.getBoard(), getActivePlayer().token);
@@ -113,38 +106,37 @@ function gameController(
   };
 
   //Check if game is won or tied
-  const isOver = (board2D, player) => {
-    const board = board2D.map(row => row.map(cell => cell.getValue()));
+  const isOver = (gameboard, player) => {
+    const board = gameboard.map(cell => cell.getValue());
 
     const winCombos = [
     // rows
-      [[0,0],[0,1],[0,2]],
-      [[1,0],[1,1],[1,2]],
-      [[2,0],[2,1],[2,2]],
+      [0, 1, 2],
+      [3, 4, 5],
+      [6, 7, 8],
       // cols
-      [[0,0],[1,0],[2,0]],
-      [[0,1],[1,1],[2,1]],
-      [[0,2],[1,2],[2,2]],
+      [0, 3, 6],
+      [1, 4, 7],
+      [2, 5, 8],
       // diagonals
-      [[0,0],[1,1],[2,2]],
-      [[0,2],[1,1],[2,0]]
+      [0, 4, 8],
+      [2, 4, 6]
     ];
 
   // Check for win
   for (let combo of winCombos) {
-    const [[r1,c1],[r2,c2],[r3,c3]] = combo;
+    const [i1, i2, i3] = combo;
     if (
-      board[r1][c1] === player &&
-      board[r2][c2] === player &&
-      board[r3][c3] === player
+      board[i1] === player &&
+      board[i2] === player &&
+      board[i3] === player
     ) {
       return player; // winner
     }
   }
 
   // Check for tie
-  const flat = board.flat();
-  if (!flat.includes(0)) {
+  if (!board.includes(0)) {
     return 0; // tie
   }
 
@@ -165,20 +157,3 @@ function gameController(
 let user1 = prompt("Enter Player 1 name")
 let user2 = prompt("Enter Player 2 name")
 const game = gameController(user1, user2);
-
-const domStartGame = () => {
-  const container = document.getElementById("container")
-  container.innerHTML=''
-  for (i=1; i<=9; i++) {
-    let cell = document.createElement("div");
-    cell.id = `cell-${i}`
-    cell.classList.add("cell")
-    container.append
-  }
-}
-
-function domDisplay() {
-    if (!new.target) {
-    throw Error("You must use the 'new' operator to call the constructor");
-}
-}
