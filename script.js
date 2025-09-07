@@ -162,5 +162,23 @@ function gameController(
     getActivePlayer
   };
 }
+let user1 = prompt("Enter Player 1 name")
+let user2 = prompt("Enter Player 2 name")
+const game = gameController(user1, user2);
 
-const game = gameController();
+const domStartGame = () => {
+  const container = document.getElementById("container")
+  container.innerHTML=''
+  for (i=1; i<=9; i++) {
+    let cell = document.createElement("div");
+    cell.id = `cell-${i}`
+    cell.classList.add("cell")
+    container.append
+  }
+}
+
+function domDisplay() {
+    if (!new.target) {
+    throw Error("You must use the 'new' operator to call the constructor");
+}
+}
