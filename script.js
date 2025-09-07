@@ -157,3 +157,9 @@ function gameController(
 let user1 = prompt("Enter Player 1 name")
 let user2 = prompt("Enter Player 2 name")
 const game = gameController(user1, user2);
+
+const cells = document.querySelectorAll(".cell")
+
+function renderBoard() {
+  
+}
