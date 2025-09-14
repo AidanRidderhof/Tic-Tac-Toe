@@ -60,11 +60,13 @@ function gameController(
   const players = [
     {
       name: playerOneName,
-      token: 1
+      token: 1,
+      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M15.854 12.854L11 8l4.854-4.854a.503.503 0 0 0 0-.707L13.561.146a.5.5 0 0 0-.707 0L8 5L3.146.146a.5.5 0 0 0-.707 0L.146 2.439a.5.5 0 0 0 0 .707L5 8L.146 12.854a.5.5 0 0 0 0 .707l2.293 2.293a.5.5 0 0 0 .707 0L8 11l4.854 4.854a.5.5 0 0 0 .707 0l2.293-2.293a.5.5 0 0 0 0-.707"/></svg>'
     },
     {
       name: playerTwoName,
-      token: 2
+      token: 2,
+      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8"/></svg>'
     }
   ];
 
@@ -182,7 +184,9 @@ function ScreenController() {
       cellButton.classList.add("cell");
       
       cellButton.dataset.num = index
-      cellButton.textContent = cell.getValue();
+      if (cell.getValue()!=0) {
+        cellButton.innerHTML = cell.getValue();
+      }
       boardDiv.appendChild(cellButton);
     });
   }
