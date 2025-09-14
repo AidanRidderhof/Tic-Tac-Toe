@@ -160,8 +160,8 @@ function ScreenController() {
   let user1 = prompt("Enter Player 1 name")
   let user2 = prompt("Enter Player 2 name")
   const game = gameController(user1, user2)
-  const playerTurnDiv = document.querySelector('.turn');
-  const boardDiv = document.querySelector(".board")
+  const playerTurn = document.querySelector('#turn');
+  const boardDiv = document.querySelector("#board")
 
   const updateScreen = () => {
     // clear the board
@@ -172,11 +172,11 @@ function ScreenController() {
     const activePlayer = game.getActivePlayer()
 
     // Display player's turn
-    playerTurnDiv.textContent = `${activePlayer.name}'s turn...`
+    playerTurn.textContent = `${activePlayer.name}'s turn...`
 
     //render board
     board.forEach((cell, index) => {
-      // Anything clickable should be a button!!
+      // create buttons
       const cellButton = document.createElement("button");
       cellButton.classList.add("cell");
       
@@ -189,10 +189,10 @@ function ScreenController() {
   // Add event listener for the board
   function clickHandlerBoard(e) {
     const selectedNum = e.target.dataset.num;
-    // Make sure I've clicked a column and not the gaps in between
+    // Make sure I've clicked a cell and not the gaps in between
     if (!selectedNum) return;
     
-    game.playRound(selectedNum);
+    game.playRound(Number(selectedNum));
     updateScreen();
   }
   boardDiv.addEventListener("click", clickHandlerBoard);
