@@ -154,12 +154,35 @@ function gameController(
     getActivePlayer
   };
 }
-let user1 = prompt("Enter Player 1 name")
-let user2 = prompt("Enter Player 2 name")
-const game = gameController(user1, user2);
 
-const cells = document.querySelectorAll(".cell")
 
-function renderBoard() {
-  
+function ScreenController() {
+  let user1 = prompt("Enter Player 1 name")
+  let user2 = prompt("Enter Player 2 name")
+  const game = gameController(user1, user2)
+  const playerTurnDiv = document.querySelector('.turn');
+  const boardDiv = document.querySelector(".board")
+
+  const updateScreen = () => {
+    // clear the board
+    boardDiv.textContent = "";
+
+    // get the newest version of the board and player turn
+    const board = game.getBoard()
+    const activePlayer = game.getActivePlayer()
+
+    // Display player's turn
+    playerTurnDiv.textContent = `${activePlayer.name}'s turn...`
+
+    //render board
+    board.forEach((cell, index) => {
+      // Anything clickable should be a button!!
+      const cellButton = document.createElement("button");
+      cellButton.classList.add("cell");
+      
+      cellButton.textContent = cell.getValue();
+      boardDiv.appendChild(cellButton);
+    });
+  }
+
 }
