@@ -12,7 +12,7 @@ function gameBoard() {
 
   const selectCell = (index, player) => {
     //check value of row/column
-     if (index < 0 || index > 8) return;
+    if (index < 0 || index > 8) return;
     const selectedCell = board[index];
     if (selectedCell.getValue() === 0) {
     selectedCell.fillCell(player);
@@ -180,10 +180,22 @@ function ScreenController() {
       const cellButton = document.createElement("button");
       cellButton.classList.add("cell");
       
+      cellButton.dataset.num = index
       cellButton.textContent = cell.getValue();
       boardDiv.appendChild(cellButton);
     });
   }
+
+  // Add event listener for the board
+  function clickHandlerBoard(e) {
+    const selectedNum = e.target.dataset.num;
+    // Make sure I've clicked a column and not the gaps in between
+    if (!selectedNum) return;
+    
+    game.playRound(selectedNum);
+    updateScreen();
+  }
+  boardDiv.addEventListener("click", clickHandlerBoard);
 
   updateScreen();
 }
