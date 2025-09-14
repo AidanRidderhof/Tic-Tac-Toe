@@ -185,6 +185,7 @@ function ScreenController() {
     });
   }
 
+  updateScreen();
 }
 
 ScreenController()
