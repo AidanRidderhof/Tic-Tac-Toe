@@ -153,7 +153,7 @@ function gameController(
     playRound,
     getActivePlayer,
     getBoard: board.getBoard,
-    
+    isOver
   };
 }
 
@@ -173,9 +173,6 @@ function ScreenController() {
     const board = game.getBoard()
     const activePlayer = game.getActivePlayer()
 
-    // Display player's turn
-    playerTurn.textContent = `${activePlayer.name}'s turn...`
-
     //render board
     board.forEach((cell, index) => {
       // create buttons
@@ -192,6 +189,27 @@ function ScreenController() {
       
       boardDiv.appendChild(cellButton);
     });
+
+    if (game.isOver(game.getBoard(), 1) == 1) {
+      //p1 wins
+      boardDiv.removeEventListener("click", clickHandlerBoard);
+    }
+
+    else if (game.isOver(game.getBoard(), 2) == 2) {
+      //p2 wins
+      boardDiv.removeEventListener("click", clickHandlerBoard);
+    }
+
+    else if (game.isOver(game.getBoard(), 1) == 0) {
+      //tie
+      boardDiv.removeEventListener("click", clickHandlerBoard);
+    }
+
+    else {
+      // Display player's turn
+      playerTurn.textContent = `${activePlayer.name}'s turn...`
+    }
+
   }
 
   // Add event listener for the board
