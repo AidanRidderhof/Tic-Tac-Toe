@@ -191,17 +191,17 @@ function ScreenController() {
     });
 
     if (game.isOver(game.getBoard(), 1) == 1) {
-      //p1 wins
+      playerTurn.textContent = `P1 Wins`
       boardDiv.removeEventListener("click", clickHandlerBoard);
     }
 
     else if (game.isOver(game.getBoard(), 2) == 2) {
-      //p2 wins
+      playerTurn.textContent = `P2 Wins`
       boardDiv.removeEventListener("click", clickHandlerBoard);
     }
 
     else if (game.isOver(game.getBoard(), 1) == 0) {
-      //tie
+      playerTurn.textContent = `Tie`
       boardDiv.removeEventListener("click", clickHandlerBoard);
     }
 
