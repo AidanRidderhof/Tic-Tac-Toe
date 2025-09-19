@@ -171,7 +171,6 @@ function ScreenController() {
 
     // get the newest version of the board and player turn
     const board = game.getBoard()
-    const activePlayer = game.getActivePlayer()
 
     //render board
     board.forEach((cell, index) => {
@@ -190,30 +189,11 @@ function ScreenController() {
       boardDiv.appendChild(cellButton);
     });
 
-    if (game.isOver(game.getBoard(), 1) == 1) {
-      playerTurn.textContent = `P1 Wins`
-      boardDiv.removeEventListener("click", clickHandlerBoard);
-    }
-
-    else if (game.isOver(game.getBoard(), 2) == 2) {
-      playerTurn.textContent = `P2 Wins`
-      boardDiv.removeEventListener("click", clickHandlerBoard);
-    }
-
-    else if (game.isOver(game.getBoard(), 1) == 0) {
-      playerTurn.textContent = `Tie`
-      boardDiv.removeEventListener("click", clickHandlerBoard);
-    }
-
-    else {
-      // Display player's turn
-      playerTurn.textContent = `${activePlayer.name}'s turn...`
-    }
-
   }
 
   // Add event listener for the board
   function clickHandlerBoard(e) {
+    const activePlayer = game.getActivePlayer()
     const selectedNum = e.target.dataset.num;
     // Make sure I've clicked a cell and not the gaps in between
     if (!selectedNum) return;
@@ -221,6 +201,20 @@ function ScreenController() {
     
     game.playRound(Number(selectedNum));
     updateScreen();
+    //add logic here to check win
+    if (game.isOver(game.getBoard(), activePlayer.token) == activePlayer.token) {
+      playerTurn.textContent = `${activePlayer.name} Wins!`
+      boardDiv.removeEventListener("click", clickHandlerBoard);
+    }
+
+    else if (game.isOver(game.getBoard(), activePlayer.token) == 0) {
+      playerTurn.textContent = `Tie`
+      boardDiv.removeEventListener("click", clickHandlerBoard);
+    }
+
+    else {
+      playerTurn.textContent = `${activePlayer.name}'s turn...`
+    }
   }
   boardDiv.addEventListener("click", clickHandlerBoard);
 
