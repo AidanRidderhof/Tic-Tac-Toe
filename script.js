@@ -216,6 +216,15 @@ function ScreenController() {
       playerTurn.textContent = `${activePlayer.name}'s turn...`
     }
   }
+
+  const createReset = () => {
+    const resetButton = document.createElement("button")
+    resetButton.classList.add("reset")
+    resetButton.innerText = 'Play Again?'
+    resetButton.addEventListener('click', ScreenController)
+    return resetButton;
+  }
+
   boardDiv.addEventListener("click", clickHandlerBoard);
 
   updateScreen();
