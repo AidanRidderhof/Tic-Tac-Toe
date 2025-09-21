@@ -205,11 +205,13 @@ function ScreenController() {
     if (game.isOver(game.getBoard(), activePlayer.token) == activePlayer.token) {
       playerTurn.textContent = `${activePlayer.name} Wins!`
       boardDiv.removeEventListener("click", clickHandlerBoard);
+      boardDiv.insertAdjacentElement('afterend', createReset())
     }
 
     else if (game.isOver(game.getBoard(), activePlayer.token) == 0) {
       playerTurn.textContent = `Tie`
       boardDiv.removeEventListener("click", clickHandlerBoard);
+      boardDiv.insertAdjacentElement('afterend', createReset())
     }
 
     else {
